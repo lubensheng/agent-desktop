@@ -1,0 +1,48 @@
+import { Button, Form, Input } from "antd";
+import styles from "./index.module.less";
+
+function Login() {
+  const [form] = Form.useForm();
+  const handleLogin = async () => {
+    try {
+      const values = await form.validateFields();
+      console.log(values);
+    } catch (e) {
+      console.error(e);
+    }
+  };
+  return (
+    <div>
+      <div className={styles["form-container"]}>
+        <Form form={form} className={styles.form}>
+          <h2 className={styles.title}>Agent Desktop</h2>
+          <Form.Item
+            name="account"
+            label={<span className={styles.label}>账号</span>}
+            rules={[{ required: true, message: "请输入账号" }]}
+          >
+            <Input placeholder="请输入账号" />
+          </Form.Item>
+          <Form.Item
+            name="password"
+            label={<span className={styles.label}>密码</span>}
+            rules={[{ required: true, message: "请输入密码" }]}
+          >
+            <Input.Password placeholder="请输入密码" />
+          </Form.Item>
+          <div>
+            <Button
+              type="primary"
+              className={styles.submit}
+              onClick={handleLogin}
+            >
+              登录
+            </Button>
+          </div>
+        </Form>
+      </div>
+    </div>
+  );
+}
+
+export default Login;

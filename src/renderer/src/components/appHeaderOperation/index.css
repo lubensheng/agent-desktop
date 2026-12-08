@@ -1,0 +1,33 @@
+.custom-title-bar {
+  display: flex;
+  align-items: center;
+  height: 44px; /* 必须与 titleBarOverlay.height 一致 */
+  padding: 0 16px;
+  background: var(--bg-color);
+  color: var(--text-color);
+  user-select: none;
+  /* 关键：让这个区域可以被拖拽移动窗口 */
+  -webkit-app-region: drag;
+}
+
+/* 关键：所有可交互元素必须排除在拖拽区域之外，否则无法点击 */
+.custom-title-bar button,
+.custom-title-bar input,
+.custom-title-bar a,
+.custom-title-bar select {
+  -webkit-app-region: no-drag;
+}
+
+.title-bar-actions {
+  margin-top: 3px;
+  margin-left: 10px;
+}
+
+.title-bar-btn {
+  padding: 4px 12px;
+  background: transparent;
+  border: 1px solid #74b1be;
+  color: #74b1be;
+  border-radius: 4px;
+  cursor: pointer;
+}

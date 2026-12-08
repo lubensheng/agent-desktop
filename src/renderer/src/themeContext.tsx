@@ -26,12 +26,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.style.colorScheme = theme
     let toolBarStyleConfig = {
       color: '#2f3241',
-      symbolColor: '#74b1be'
+      symbolColor: '#74b1be',
+      height: 44,
     }
     if (theme === 'light') {
       toolBarStyleConfig = {
         color: '#fff',
-        symbolColor: '#111111'
+        symbolColor: '#111111',
+        height: 44 
       }
     }
     window.electron.ipcRenderer.send('update-title-bar-theme', toolBarStyleConfig);

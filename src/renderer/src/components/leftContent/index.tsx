@@ -1,14 +1,67 @@
+import { Button, Menu } from 'antd'
 import startNewConversation from '../../assets/appIcon/startNewConversation.svg'
-import './index.css';
+import './index.css'
+import { EditOutlined, SettingOutlined, UserOutlined } from '@ant-design/icons'
+import { useTheme } from '@renderer/themeContext'
+import useUserInfo from '@renderer/store/userInfo'
+import BtnComponent from '../btnComponent'
 
 function LeftContent() {
+  const theme = useTheme()
+  const userInfo = useUserInfo((s) => s.userInfo)
   return (
     <div>
       <div className="start-new-conversation">
         <div>
-          <img src={startNewConversation} style={{ width: '24px', height: '24px', verticalAlign: 'bottom' }} />
+          <img
+            src={startNewConversation}
+            style={{ width: '24px', height: '24px', verticalAlign: 'bottom' }}
+          />
         </div>
         <span>开启新的对话</span>
+      </div>
+      <Menu
+        style={{
+          width: 256,
+          marginTop: '10px',
+          height: 'calc(100vh - 220px)',
+          maxHeight: 'calc(100vh - 220px)',
+          overflowY: 'auto'
+        }}
+        defaultSelectedKeys={['1']}
+        defaultOpenKeys={['sub1']}
+        mode="inline"
+        theme={theme?.theme}
+        items={[
+          {
+            key: 'conversation',
+            label: '对话',
+            icon: <SettingOutlined />,
+            children: new Array(400).fill(1).map((_item, index) => {
+              return {
+                label: '测试' + index,
+                key: index
+              }
+            })
+          }
+        ]}
+      />
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+          <UserOutlined width="24px" height="24px" />
+          {userInfo?.userName}
+        </div>
+        <div>
+          <BtnComponent text="退出登录" />
+        </div>
+      </div>
+      <div>
+        <div className="start-new-conversation" style={{ justifyContent: 'initial' }}>
+          <div>
+            <EditOutlined style={{ width: '24px', height: '24px', verticalAlign: 'bottom' }} />
+          </div>
+          <span>设置</span>
+        </div>
       </div>
     </div>
   )

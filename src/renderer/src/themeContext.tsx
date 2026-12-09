@@ -32,7 +32,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (theme === 'light') {
       toolBarStyleConfig = {
         color: '#fff',
-        symbolColor: '#111111',
+        symbolColor: '#74b1be',
         height: 44 
       }
     }

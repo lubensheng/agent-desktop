@@ -1,3 +1,20 @@
 .right-content-container {
   margin-top: 10px;
+  flex-grow: 2;
+}
+
+.init-conversation-container {
+  background: #ffffff;
+  border-width: 1px;
+  border-style: solid;
+  border-color: #d9d9d9;
+  border-radius: 8px;
+}
+
+.init-conversation-container:focus-within {
+  box-shadow: 0 0 0 2px rgba(5, 145, 255, 0.1);
+}
+
+.text-area:focus {
+  box-shadow: none !important;
 }

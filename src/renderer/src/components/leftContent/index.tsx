@@ -1,4 +1,4 @@
-import { Button, Menu } from 'antd'
+import { Menu } from 'antd'
 import startNewConversation from '../../assets/appIcon/startNewConversation.svg'
 import './index.css'
 import { EditOutlined, SettingOutlined, UserOutlined } from '@ant-design/icons'

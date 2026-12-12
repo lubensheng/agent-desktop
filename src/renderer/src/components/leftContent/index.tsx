@@ -5,13 +5,21 @@ import { EditOutlined, SettingOutlined, UserOutlined } from '@ant-design/icons'
 import { useTheme } from '@renderer/themeContext'
 import useUserInfo from '@renderer/store/userInfo'
 import BtnComponent from '../btnComponent'
+import useConversation from '@renderer/store/conversation'
 
 function LeftContent() {
   const theme = useTheme()
   const userInfo = useUserInfo((s) => s.userInfo)
+  const allConversations = useConversation((s) => s.conversationList)
+  const setCurrentConversation = useConversation(s => s.setCurrentConversation);
+  const currentId = useConversation(s => s.currentId);
+  const handleAddConversation = () => {
+    setCurrentConversation();
+  }
+  console.log('allConversations', allConversations);
   return (
     <div>
-      <div className="start-new-conversation">
+      <div className="start-new-conversation" onClick={handleAddConversation}>
         <div>
           <img
             src={startNewConversation}
@@ -24,23 +32,23 @@ function LeftContent() {
         style={{
           width: 256,
           marginTop: '10px',
-          height: 'calc(100vh - 220px)',
-          maxHeight: 'calc(100vh - 220px)',
+          height: 'calc(100vh - 200px)',
+          maxHeight: 'calc(100vh - 200px)',
           overflowY: 'auto'
         }}
-        defaultSelectedKeys={['1']}
-        defaultOpenKeys={['sub1']}
+        selectedKeys={currentId ? [currentId] : undefined}
         mode="inline"
         theme={theme?.theme}
+        defaultOpenKeys={['conversation']}
         items={[
           {
             key: 'conversation',
             label: '对话',
             icon: <SettingOutlined />,
-            children: new Array(400).fill(1).map((_item, index) => {
+            children: allConversations.map((item, index) => {
               return {
-                label: '测试' + index,
-                key: index
+                label: '对话' + (index + 1),
+                key: item.conversationId
               }
             })
           }

@@ -1,16 +1,17 @@
 import { Button, Form, Input } from 'antd'
 import styles from './index.module.less'
 import { useEffect } from 'react'
-import useUserInfo from '@renderer/store/userInfo';
+import useUserInfo from '@renderer/store/userInfo'
+import server from '@renderer/server'
 
 function Login() {
-  const setUserInfo  = useUserInfo(s => s.setUserInfo);
-  const [form] = Form.useForm();
+  const setUserInfo = useUserInfo((s) => s.setUserInfo)
+  const [form] = Form.useForm()
   const handleEnter = (e: KeyboardEvent) => {
     if (e.key === 'Enter') {
       handleLogin()
     }
-  };
+  }
   useEffect(() => {
     document.addEventListener('keydown', handleEnter)
     return () => {
@@ -21,9 +22,18 @@ function Login() {
     try {
       const values = await form.validateFields()
       console.log(values)
+      const r = await server.post<{ body: { data: { userName: string; token: string } } }>(
+        '/role/regiter',
+        {
+          userName: values.account,
+          password: values.password
+        }
+      )
+      console.log(r)
       // 服务端稍后再写，
       setUserInfo({
-        userName: values.account
+        userName: values.account,
+        token: r.body.data.token,
       });
     } catch (e) {
       console.error(e)

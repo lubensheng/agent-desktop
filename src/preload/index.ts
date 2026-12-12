@@ -1,8 +1,17 @@
-import { contextBridge } from 'electron'
+import { contextBridge, ipcRenderer } from 'electron'
 import { electronAPI } from '@electron-toolkit/preload'
 
 // Custom APIs for renderer
-const api = {}
+const api = {
+  fetch: async (url: string, opts?: RequestInit) => {
+    return ipcRenderer.invoke('net:fetch', url, opts)
+  },
+  fileUploadbyDirectory : async() => {
+    return ipcRenderer.invoke('fileUpload: directory');
+  }
+}
+
+export type ApiType = typeof api;
 
 // Use `contextBridge` APIs to expose Electron APIs to
 // renderer only if context isolation is enabled, otherwise

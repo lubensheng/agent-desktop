@@ -1,4 +1,4 @@
-import { app, shell, BrowserWindow, ipcMain } from 'electron'
+import { app, shell, BrowserWindow, ipcMain, net, dialog } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
@@ -53,6 +53,23 @@ function createWindow(): void {
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.setTitleBarOverlay(newConfig)
     }
+  })
+  ipcMain.handle('net:fetch', async (_event, url: string, opts?: RequestInit) => {
+    const res = await net.fetch(url, opts)
+    const text = await res.text()
+    return {
+      statusCode: res.status,
+      headers: Object.fromEntries(res.headers.entries()),
+      body: JSON.parse(text)
+    }
+  })
+  // 只选文件夹
+  ipcMain.handle('fileUpload: directory', async () => {
+    const result = await dialog.showOpenDialog({
+      properties: ['openDirectory']
+    })
+    if (result.canceled) return null
+    return result.filePaths[0]
   })
 }
 

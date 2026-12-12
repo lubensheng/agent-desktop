@@ -1,10 +1,10 @@
 import { create } from 'zustand'
 import { combine } from 'zustand/middleware'
 const useUserInfo = create<{
-  userInfo: { userName: string } | null
-  setUserInfo: (userInfo: { userName: string } | null) => void
+  userInfo: { userName: string; token: string } | null
+  setUserInfo: (userInfo: { userName: string; token: string } | null) => void
 }>(
-  combine({ userInfo: null as { userName: string } | null }, (set) => {
+  combine({ userInfo: null as { userName: string; token: string } | null }, (set) => {
     return {
       setUserInfo: (userInfo) => {
         set(() => ({

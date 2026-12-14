@@ -45,9 +45,9 @@ function LeftContent() {
             key: 'conversation',
             label: '对话',
             icon: <SettingOutlined />,
-            children: allConversations.map((item, index) => {
+            children: allConversations.map((item) => {
               return {
-                label: '对话' + (index + 1),
+                label: item.conversationContents?.[0]?.content,
                 key: item.conversationId
               }
             })

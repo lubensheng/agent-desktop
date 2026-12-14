@@ -5,6 +5,7 @@ import { SendOutlined } from '@ant-design/icons'
 import AnswerContent from '../answerContent'
 import useConversation from '@renderer/store/conversation'
 import { buildUUid } from '@renderer/utils'
+import { useEffect } from 'react'
 const { TextArea } = Input
 
 function RightContent() {
@@ -13,8 +14,14 @@ function RightContent() {
   const setCurrentConversationListByCurrentId = useConversation(
     (s) => s.setCurrentConversationListByCurrentId
   )
+  
   const currentId = useConversation((s) => s.currentId)
   const conversationList = useConversation((s) => s.conversationList)
+  useEffect(() => {
+    if (!currentId) {
+      form.setFieldValue('userInput', undefined)
+    }
+  }, [currentId])
   const getLastSendMsgStatus = () => {
     const list = conversationList.find(
       (item) => item.conversationId === currentId

@@ -26,6 +26,7 @@
     "@electron-toolkit/utils": "^4.0.0",
     "antd": "^6.7.3",
     "react-markdown": "^10.1.0",
+    "uuid": "^14.0.3",
     "zustand": "^5.1.0"
   },
   "devDependencies": {

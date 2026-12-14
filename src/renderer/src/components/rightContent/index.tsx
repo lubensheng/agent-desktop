@@ -4,6 +4,7 @@ import { agentList } from './constants'
 import { SendOutlined } from '@ant-design/icons'
 import AnswerContent from '../answerContent'
 import useConversation from '@renderer/store/conversation'
+import { buildUUid } from '@renderer/utils'
 const { TextArea } = Input
 
 function RightContent() {
@@ -13,18 +14,33 @@ function RightContent() {
     (s) => s.setCurrentConversationListByCurrentId
   )
   const currentId = useConversation((s) => s.currentId)
+  const conversationList = useConversation((s) => s.conversationList)
+  const getLastSendMsgStatus = () => {
+    const list = conversationList.find(
+      (item) => item.conversationId === currentId
+    )?.conversationContents
+    if (list) {
+      return list[list.length - 1].type === 'assistant' && list[list.length - 1].isLoading
+    }
+    return false
+  }
+
   const handleSend = () => {
+    if (getLastSendMsgStatus()) {
+      return
+    }
     const value = form.getFieldValue('userInput')
     if (!value) {
       message.warning('空白内容不支持发送')
       return
     }
     if (!currentId) {
+      form.setFieldValue('userInput', undefined)
       createCurrentConversationList({
-        conversationId: new Date().getTime().toString(),
+        conversationId: buildUUid(),
         conversationContents: [
           {
-            id: new Date().getTime().toString(),
+            id: buildUUid(),
             type: 'user',
             content: value,
             relationId: ''
@@ -34,7 +50,7 @@ function RightContent() {
     } else {
       setCurrentConversationListByCurrentId(
         {
-          id: new Date().getTime().toString(),
+          id: buildUUid(),
           type: 'user',
           content: value,
           relationId: ''
@@ -43,6 +59,7 @@ function RightContent() {
       )
     }
   }
+
   return (
     <div className="right-content-container">
       <AnswerContent currentId={currentId} />
@@ -67,7 +84,10 @@ function RightContent() {
             marginBottom: '5px'
           }}
         >
-          <div style={{ cursor: 'pointer' }} onClick={handleSend}>
+          <div
+            style={{ cursor: getLastSendMsgStatus() ? 'not-allowed' : 'pointer' }}
+            onClick={handleSend}
+          >
             <Tooltip title="发送">
               <SendOutlined />
             </Tooltip>

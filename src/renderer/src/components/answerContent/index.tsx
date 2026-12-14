@@ -25,9 +25,10 @@ function AnswerContent(props: ViewProps) {
             >
               <RenderContent
                 id={item.id}
-                content={item.type === 'user' ? item.content : undefined}
+                content={item.content}
                 type={item.type}
                 isLoading={item.isLoading}
+                currentId={currentId!}
               />
             </div>
           </div>

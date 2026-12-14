@@ -10,8 +10,13 @@ type Action = {
   setCurrentConversationListByCurrentId: (
     currentConversationContentItem: ConversationContentItem,
     currentId: string
-  ) => void;
-  setCurrentConversation: (id?: string) => void;
+  ) => void
+  setCurrentConversation: (id?: string) => void
+  updateCurrentConversationContentByContentIdAndConversationId: (
+    content: string,
+    contentId: string,
+    conversationId: string
+  ) => void
 }
 
 export type { State, Action }

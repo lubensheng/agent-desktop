@@ -15,6 +15,12 @@ body {
   --tw-shadow-colored:
     0px 2px 4px -2px var(--tw-shadow-color), 0px 4px 8px -2px var(--tw-shadow-color);
   --btn-hover: #f9fafb;
+  --input-bg: #ffffff;
+  --input-bg-hover: #ffffff;
+  --input-border: #e2e8f0;
+  --input-border-focus: #3b82f6;
+  --input-text: #111827;
+  --input-placeholder: #9ca3af;
 }
 
 [data-theme='dark'] {
@@ -29,4 +35,11 @@ body {
     0px 4px 8px -2px var(--tw-shadow-color),
     inset 0px 1px 0px var(--tw-shadow-color);
   --btn-hover: rgba(16, 24, 40, 0.05);
+
+  --input-bg: rgba(255, 255, 255, 0.04);
+  --input-bg-hover: rgba(255, 255, 255, 0.06);
+  --input-border: rgba(255, 255, 255, 0.08);
+  --input-border-focus: #3b82f6;
+  --input-text: rgba(255, 255, 255, 0.92);
+  --input-placeholder: rgba(255, 255, 255, 0.38); /* 别用 0.5 以上，抢正文 */
 }

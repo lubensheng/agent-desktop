@@ -1,0 +1,116 @@
+.return-conversation {
+  box-sizing: border-box;
+  box-shadow:
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  border: 1px solid rgb(16 24 40/0.08);
+  border-radius: 5px;
+  height: 32px;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  margin-top: 10px;
+  padding: 0 12px;
+  &:hover {
+    background-color: var(--btn-hover);
+  }
+}
+
+.setting-left-container {
+  width: 256px;
+  padding-right: 10px;
+  position: relative;
+  border-right: 1px solid var(--divider);
+}
+
+.setting-bar-container {
+  height: calc(100vh - 100px);
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+
+.menu-item {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  height: var(--menu-height);
+  padding: 0 var(--menu-pad-x);
+  border: 0;
+  border-radius: var(--menu-radius);
+  background: transparent;
+  font-size: 14px;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+  &:first {
+    margin-top: 0;
+  }
+}
+
+.menu-item:disabled,
+.menu-item[data-disabled='true'] {
+  color: var(--menu-fg-disabled);
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* ========== 未选中 ========== */
+.menu-item-unactive {
+  background: var(--menu-bg-unactive);
+  color: var(--menu-fg-unactive);
+  font-weight: 400;
+  box-shadow: none;
+}
+
+.menu-item-unactive:hover {
+  background: var(--menu-bg-hover);
+  color: var(--menu-fg-hover);
+}
+
+.menu-item-unactive:active {
+  background: var(--menu-bg-pressed);
+}
+
+.menu-item-unactive:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+/* 未选中不带指示条 */
+.menu-item-unactive::before {
+  content: none;
+}
+
+/* ========== 选中 ========== */
+.menu-item-active {
+  background: var(--menu-bg-active);
+  color: var(--menu-fg-active);
+  font-weight: 500;
+  box-shadow: var(--menu-shadow-active);
+}
+
+/* 选中态不再响应 hover，避免"越划越浅" */
+.menu-item-active:hover,
+.menu-item-active:active {
+  background: var(--menu-bg-active);
+  color: var(--menu-fg-active);
+}
+
+.menu-item-active:focus-visible {
+  outline: none;
+  box-shadow:
+    var(--menu-shadow-active),
+    0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+

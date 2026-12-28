@@ -1,6 +1,6 @@
 .start-new-conversation {
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
-    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  box-shadow:
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
   border: 1px solid rgb(16 24 40/0.08);
   border-radius: 5px;
   height: 32px;
@@ -13,6 +13,11 @@
   &:hover {
     background-color: var(--btn-hover);
   }
+}
+
+.conversation-container {
+  box-shadow:
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 
 .conversation-title-container {

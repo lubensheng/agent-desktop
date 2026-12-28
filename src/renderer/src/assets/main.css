@@ -8,6 +8,7 @@ body {
 }
 
 :root {
+  --divider: rgba(47, 50, 65, 0.1);
   --bg-color: #fff;
   --text-color: #1a1a1a;
   --tw-shadow: 0px 2px 4px -2px rgba(16, 24, 40, 0.06), 0px 4px 8px -2px rgba(16, 24, 40, 0.1);
@@ -21,18 +22,62 @@ body {
   --input-border-focus: #3b82f6;
   --input-text: #111827;
   --input-placeholder: #9ca3af;
+
+  /* 菜单背景颜色 */
+  --menu-radius: 8px;
+  --menu-height: 40px;
+  --menu-pad-x: 12px;
+
+  --menu-bg-unactive: transparent;
+  --menu-fg-unactive: #4B5060;
+
+  --menu-bg-hover: rgba(47, 50, 65, 0.05);
+  --menu-fg-hover: #2F3241;
+  --menu-bg-pressed: rgba(47, 50, 65, 0.09);
+
+  --menu-bg-active: rgba(59, 130, 246, 0.10);
+  --menu-fg-active: #1D4ED8;
+  --menu-indicator: #3B82F6;
+
+  --menu-fg-disabled: #A6AAB6;
+
+  --menu-shadow-active:
+    0 1px 2px rgba(47, 50, 65, 0.06),
+    0 2px 6px -2px rgba(47, 50, 65, 0.08);
+  --menu-shadow-pop:
+    0 4px 12px -4px rgba(47, 50, 65, 0.12),
+    0 12px 28px -8px rgba(47, 50, 65, 0.10);
+
+  /* 文本样式 */
+  --title-h1: #2F3241;
+  --title-h2: #2F3241;
+  --title-h3: #2F3241;
+  --text-body: #4B5060;
+  --text-muted: #7A7F8E;
+
+  /* 搜索框 */
+  --search-bg: #F5F6F8;
+  --search-bg-hover: #F0F2F6;
+  --search-bg-focus: #FFFFFF;
+  --search-border: transparent;
+  --search-border-focus: #3B82F6;
+  --search-ring: rgba(59, 130, 246, 0.16);
+  --search-text: #2F3241;
+  --search-placeholder: #A6AAB6;
+  --search-icon: #7A7F8E;
+  --search-clear-hover: rgba(47, 50, 65, 0.08);
+  --search-shadow: none;
 }
 
 [data-theme='dark'] {
   --bg-color: #2f3241;
+  --divider: rgba(255, 255, 255, 0.08);
   --text-color: #e2e8f0;
   --tw-shadow:
-    0px 1px 2px 0px rgba(0, 0, 0, 0.3),
-    0px 4px 8px -2px rgba(0, 0, 0, 0.45),
+    0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 4px 8px -2px rgba(0, 0, 0, 0.45),
     inset 0px 1px 0px rgba(255, 255, 255, 0.06);
   --tw-shadow-colored:
-    0px 1px 2px 0px var(--tw-shadow-color),
-    0px 4px 8px -2px var(--tw-shadow-color),
+    0px 1px 2px 0px var(--tw-shadow-color), 0px 4px 8px -2px var(--tw-shadow-color),
     inset 0px 1px 0px var(--tw-shadow-color);
   --btn-hover: rgba(16, 24, 40, 0.05);
 
@@ -41,5 +86,45 @@ body {
   --input-border: rgba(255, 255, 255, 0.08);
   --input-border-focus: #3b82f6;
   --input-text: rgba(255, 255, 255, 0.92);
-  --input-placeholder: rgba(255, 255, 255, 0.38); /* 别用 0.5 以上，抢正文 */
+  --input-placeholder: rgba(255, 255, 255, 0.38);
+
+  /* 菜单背景颜色 */
+ --menu-bg-unactive: transparent;
+  --menu-fg-unactive: rgba(255, 255, 255, 0.60);
+
+  --menu-bg-hover: rgba(255, 255, 255, 0.05);
+  --menu-fg-hover: rgba(255, 255, 255, 0.82);
+  --menu-bg-pressed: rgba(255, 255, 255, 0.09);
+
+  --menu-bg-active: rgba(59, 130, 246, 0.18);
+  --menu-fg-active: #FFFFFF;
+  --menu-indicator: #60A5FA;
+
+  --menu-fg-disabled: rgba(255, 255, 255, 0.28);
+
+  --menu-shadow-active:
+    0 1px 2px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --menu-shadow-pop:
+    0 4px 12px -4px rgba(0, 0, 0, 0.45),
+    0 16px 32px -8px rgba(0, 0, 0, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  /* 文本样式 */
+  --title-h1: #F5F6F8;
+  --title-h2: #F5F6F8;
+  --title-h3: rgba(255, 255, 255, 0.92);
+  --text-body: rgba(255, 255, 255, 0.70);
+  --text-muted: rgba(255, 255, 255, 0.45);
+
+  /* 搜索框 */
+  --search-bg: rgba(0, 0, 0, 0.18);
+  --search-bg-hover: rgba(0, 0, 0, 0.12);
+  --search-bg-focus: rgba(0, 0, 0, 0.12);
+  --search-border: transparent;
+  --search-border-focus: #3B82F6;
+  --search-ring: rgba(96, 165, 250, 0.22);
+  --search-text: rgba(255, 255, 255, 0.90);
+  --search-placeholder: rgba(255, 255, 255, 0.35);
+  --search-icon: rgba(255, 255, 255, 0.45);
+  --search-clear-hover: rgba(255, 255, 255, 0.08);
 }

@@ -1,7 +1,10 @@
 import { app, shell, BrowserWindow, ipcMain, net, dialog } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
+import fs from 'fs/promises';
 import icon from '../../resources/icon.png?asset'
+import { readFolderContents } from './fileUtils';
+import { FileContentItem } from './fileUtils/type';
 
 function createWindow(): void {
   // Create the browser window.
@@ -64,12 +67,19 @@ function createWindow(): void {
     }
   })
   // 只选文件夹
-  ipcMain.handle('fileUpload: directory', async () => {
+  ipcMain.handle('fileUpload: directory', async (): Promise<FileContentItem[] | boolean> => {
     const result = await dialog.showOpenDialog({
       properties: ['openDirectory']
     })
-    if (result.canceled) return null
-    return result.filePaths[0]
+    if (result.canceled) return false;
+    const path = result.filePaths[0];
+    if (path) {
+      return readFolderContents(path)
+    }
+    return []
+  })
+  ipcMain.handle('dialog:errorMsg', (_event, title: string ,message: string) => {
+    dialog.showErrorBox(title || '', message);
   })
 }
 

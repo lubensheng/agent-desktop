@@ -1,20 +1,28 @@
-import { Form, Input, message, Select, Tooltip } from 'antd'
+import { ConfigProvider, Form, Input, message, Select, Tooltip, theme as antdTheme } from 'antd'
 import './index.css'
-import { agentList } from './constants'
+import {
+  agentList,
+  globalTokenDark,
+  globalTokenLight,
+  selectThemeDark,
+  selectThemeLight
+} from './constants'
 import { SendOutlined } from '@ant-design/icons'
 import AnswerContent from '../answerContent'
 import useConversation from '@renderer/store/conversation'
 import { buildUUid } from '@renderer/utils'
 import { useEffect } from 'react'
+import { useTheme } from '@renderer/themeContext'
 const { TextArea } = Input
 
 function RightContent() {
   const [form] = Form.useForm()
+  const theme = useTheme()
   const createCurrentConversationList = useConversation((s) => s.createCurrentConversationList)
   const setCurrentConversationListByCurrentId = useConversation(
     (s) => s.setCurrentConversationListByCurrentId
   )
-  
+
   const currentId = useConversation((s) => s.currentId)
   const conversationList = useConversation((s) => s.conversationList)
   useEffect(() => {
@@ -99,7 +107,18 @@ function RightContent() {
               <SendOutlined />
             </Tooltip>
           </div>
-          <Select options={agentList} defaultValue="custom-agent" style={{ border: 'none' }} />
+          <ConfigProvider
+            theme={{
+              algorithm:
+                theme.theme === 'dark' ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
+              token: theme.theme === 'dark' ? globalTokenDark : globalTokenLight,
+              components: {
+                Select: theme.theme === 'dark' ? selectThemeDark : selectThemeLight
+              }
+            }}
+          >
+            <Select options={agentList} defaultValue="custom-agent" style={{ border: 'none' }} />
+          </ConfigProvider>
         </div>
       </div>
     </div>

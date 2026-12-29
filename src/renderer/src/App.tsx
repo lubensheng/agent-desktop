@@ -1,6 +1,4 @@
 import AppHeaderOperation from './components/appHeaderOperation'
-import LeftContent from './components/leftContent'
-import RightContent from './components/rightContent'
 import './assets/app.css'
 import { ThemeProvider } from './themeContext'
 import useUserInfo from './store/userInfo'

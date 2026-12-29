@@ -1,12 +1,13 @@
 import { ConfigProvider, Menu } from 'antd'
 import startNewConversation from '../../assets/appIcon/startNewConversation.svg'
 import './index.css'
+import '../commombtnStyles.css'
 import { EditOutlined, UserOutlined } from '@ant-design/icons'
 import { useTheme } from '@renderer/themeContext'
 import useUserInfo from '@renderer/store/userInfo'
-import BtnComponent from '../btnComponent'
 import useConversation from '@renderer/store/conversation'
 import usePageRoute from '@renderer/store/pageRoute'
+import classNames from 'classnames'
 
 function LeftContent() {
   const theme = useTheme()
@@ -14,13 +15,13 @@ function LeftContent() {
   const allConversations = useConversation((s) => s.conversationList)
   const setCurrentConversation = useConversation((s) => s.setCurrentConversation)
   const currentId = useConversation((s) => s.currentId)
-  const setCurrentPageRoute = usePageRoute(s => s.setCurrentPageRoute)
+  const setCurrentPageRoute = usePageRoute((s) => s.setCurrentPageRoute)
   const handleAddConversation = () => {
     setCurrentConversation()
   }
   console.log('allConversations', allConversations)
   const switchPage = () => {
-    setCurrentPageRoute('setting');
+    setCurrentPageRoute('setting')
   }
   return (
     <div>
@@ -37,9 +38,35 @@ function LeftContent() {
         theme={{
           components: {
             Menu: {
-              darkItemBg: '#2f3241', // 深色菜单整体背景
-              darkSubMenuItemBg: 'rgba(255, 255, 255, 0.04)',
-              darkItemSelectedBg: '#2f3241' // 深色菜单整体背景
+              /* 底色 */
+              darkItemBg: '#2f3241',
+              darkSubMenuItemBg: '#2f3241',
+              darkPopupBg: '#2f3241',
+
+              /* 文字 */
+              darkItemColor: 'rgba(255,255,255,0.62)',
+              darkItemHoverColor: 'rgba(255,255,255,0.88)',
+              darkItemSelectedColor: '#FFFFFF',
+              darkGroupTitleColor: 'rgba(255,255,255,0.38)',
+              darkItemDisabledColor: 'rgba(255,255,255,0.28)',
+
+              /* 交互底色（只有 hover / selected 两档） */
+              darkItemHoverBg: 'rgba(255,255,255,0.05)',
+              darkItemSelectedBg: 'rgba(59,130,246,0.18)',
+
+              /* 选中左侧 3px 指示条 */
+              activeBarBorderWidth: 3,
+              /* 危险项 */
+              darkDangerItemColor: '#FF7875',
+              darkDangerItemHoverColor: '#FFA39E',
+              darkDangerItemSelectedColor: '#FFFFFF',
+              darkDangerItemSelectedBg: 'rgba(220,38,38,0.24)',
+
+              /* 几何 */
+              itemBorderRadius: 8,
+              subMenuItemBorderRadius: 8,
+              itemMarginInline: 8,
+              itemPaddingInline: 12
             }
           }
         }}
@@ -49,9 +76,12 @@ function LeftContent() {
             style={{
               width: 256,
               marginTop: '10px',
-              height: 'calc(100vh - 200px)',
-              maxHeight: 'calc(100vh - 200px)',
+              height: 'calc(100vh - 195px)',
+              maxHeight: 'calc(100vh - 195px)',
               overflowY: 'auto'
+            }}
+            onSelect={(info) => {
+              setCurrentConversation(info.key)
             }}
             selectedKeys={currentId ? [currentId] : undefined}
             mode="inline"
@@ -73,17 +103,21 @@ function LeftContent() {
         </div>
       </ConfigProvider>
 
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '10px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
           <UserOutlined width="24px" height="24px" />
           {userInfo?.userName}
         </div>
         <div>
-          <BtnComponent text="退出登录" />
+          <button className={classNames('btn', 'btn-primary', 'btn-sm')}>退出登录</button>
         </div>
       </div>
       <div>
-        <div className="start-new-conversation" style={{ justifyContent: 'initial' }} onClick={switchPage}>
+        <div
+          className="start-new-conversation"
+          style={{ justifyContent: 'initial', height: '32px' }}
+          onClick={switchPage}
+        >
           <div>
             <EditOutlined style={{ width: '24px', height: '24px', verticalAlign: 'bottom' }} />
           </div>

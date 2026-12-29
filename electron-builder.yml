@@ -2,6 +2,7 @@ appId: com.electron.app
 productName: custom-agent
 directories:
   buildResources: build
+icon: resources/appIcon.svg
 files:
   - '!**/.vscode/*'
   - '!src/*'
@@ -12,6 +13,7 @@ files:
 asarUnpack:
   - resources/**
 win:
+  icon: resources/appIcon.svg
   executableName: custom-agent
 nsis:
   artifactName: ${name}-${version}-setup.${ext}

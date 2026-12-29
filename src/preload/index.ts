@@ -1,13 +1,17 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import { electronAPI } from '@electron-toolkit/preload'
+import { FileContentItem } from '../main/fileUtils/type';
 
 // Custom APIs for renderer
 const api = {
   fetch: async (url: string, opts?: RequestInit) => {
     return ipcRenderer.invoke('net:fetch', url, opts)
   },
-  fileUploadbyDirectory : async() => {
+  fileUploadbyDirectory: async(): Promise<FileContentItem[] | boolean> => {
     return ipcRenderer.invoke('fileUpload: directory');
+  },
+  errorMsg: (title: string, message: string) => {
+    return ipcRenderer.invoke('dialog:errorMsg', title, message);
   }
 }
 

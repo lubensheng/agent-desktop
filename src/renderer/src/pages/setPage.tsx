@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { SettingType } from './type'
 
 function SetPage() {
-  const [currentSetType, setCurrentSetType] = useState<SettingType>('mcp')
+  const [currentSetType, setCurrentSetType] = useState<SettingType>('skill')
   const changeCurrentSetType = (type: SettingType) => {
     setCurrentSetType(type)
   }

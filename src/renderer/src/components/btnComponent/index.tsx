@@ -1,5 +1,6 @@
 import { CSSProperties } from 'react';
-import styles from './index.module.less';
+import classNames from 'classnames';
+import '../commombtnStyles.css';
 
 interface ViewProps {
   text: string;
@@ -10,7 +11,7 @@ interface ViewProps {
 function BtnComponent(props: ViewProps) {
   const { text, icon, style } = props
   return (
-    <div className={styles['btn-container']} style={style}>
+    <button  className={classNames("btn", "btn-primary", "btn-sm")} style={style}>
       {icon && (
         <div>
           <img src={icon} style={{ width: '24px', height: '24px', verticalAlign: 'bottom' }} />
@@ -18,7 +19,7 @@ function BtnComponent(props: ViewProps) {
       )}
 
       <span>{text}</span>
-    </div>
+    </button>
   )
 }
 

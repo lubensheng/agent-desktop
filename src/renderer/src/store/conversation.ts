@@ -78,7 +78,6 @@ const useConversation = create<State & Action>(
             if (item.conversationId === conversationId) {
               item.conversationContents.forEach((item) => {
                 if (item.id === contentId) {
-                  debugger
                   item.content = content
                   item.isLoading = false
                 }

@@ -1,8 +1,7 @@
 import { app, shell, BrowserWindow, ipcMain, net, dialog } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
-import fs from 'fs/promises';
-import icon from '../../resources/icon.png?asset'
+import appIcon from '../../resources/appIcon.png?asset'
 import { readFolderContents } from './fileUtils';
 import { FileContentItem } from './fileUtils/type';
 
@@ -27,7 +26,7 @@ function createWindow(): void {
           // macOS 上可以调整交通灯按钮位置
           trafficLightPosition: { x: 16, y: 12 }
         }),
-    ...(process.platform === 'linux' ? { icon } : {}),
+    icon: appIcon,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false

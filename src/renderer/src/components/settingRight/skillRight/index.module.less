@@ -2,3 +2,19 @@
   display: flex;
   justify-content: space-between;
 }
+
+.skill-list-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  margin-top: 10px;
+  padding-right: 10px;
+}
+
+@media (max-width: 768px) {
+  .skill-list-container {
+    grid-template-columns: 1fr;
+  }
+}

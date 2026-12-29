@@ -1,0 +1,7 @@
+.custom-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+}

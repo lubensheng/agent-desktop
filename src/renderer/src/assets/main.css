@@ -95,6 +95,17 @@ body {
     0 1px 2px rgba(59, 130, 246, 0.24),
     0 4px 10px -4px rgba(59, 130, 246, 0.30);
   --btn-ring: 0 0 0 3px rgba(59, 130, 246, 0.20);
+
+  /* card 样式 */
+  --card-bg: #FFFFFF;
+  --card-border: rgba(47, 50, 65, 0.06);
+  --card-shadow: 0 1px 2px rgba(47, 50, 65, 0.04),
+                 0 4px 12px -4px rgba(47, 50, 65, 0.06);
+  --card-shadow-hover: 0 2px 4px rgba(47, 50, 65, 0.06),
+                       0 12px 24px -8px rgba(47, 50, 65, 0.12);
+  --card-shadow-float: 0 4px 8px -2px rgba(47, 50, 65, 0.08),
+                       0 24px 48px -12px rgba(47, 50, 65, 0.16);
+  --card-border-hover: rgba(47, 50, 65, 0.10);
 }
 
 [data-theme='dark'] {
@@ -179,4 +190,17 @@ body {
   --btn-shadow: 0 1px 2px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --btn-shadow-primary: 0 2px 6px -2px rgba(59, 130, 246, 0.40);
   --btn-ring: 0 0 0 3px rgba(96, 165, 250, 0.28);
+  /* card样式 */
+  --card-bg: #363A4A;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.30),
+                 0 6px 16px -6px rgba(0, 0, 0, 0.45),
+                 inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --card-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.40),
+                       0 16px 32px -10px rgba(0, 0, 0, 0.55),
+                       inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --card-shadow-float: 0 4px 10px rgba(0, 0, 0, 0.45),
+                       0 28px 56px -12px rgba(0, 0, 0, 0.60),
+                       inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --card-border-hover: rgba(255, 255, 255, 0.14);
 }

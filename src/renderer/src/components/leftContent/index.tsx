@@ -2,16 +2,13 @@ import { ConfigProvider, Menu } from 'antd'
 import startNewConversation from '../../assets/appIcon/startNewConversation.svg'
 import './index.css'
 import '../commombtnStyles.css'
-import { EditOutlined, UserOutlined } from '@ant-design/icons'
+import { EditOutlined } from '@ant-design/icons'
 import { useTheme } from '@renderer/themeContext'
-import useUserInfo from '@renderer/store/userInfo'
 import useConversation from '@renderer/store/conversation'
 import usePageRoute from '@renderer/store/pageRoute'
-import classNames from 'classnames'
 
 function LeftContent() {
   const theme = useTheme()
-  const userInfo = useUserInfo((s) => s.userInfo)
   const allConversations = useConversation((s) => s.conversationList)
   const setCurrentConversation = useConversation((s) => s.setCurrentConversation)
   const currentId = useConversation((s) => s.currentId)
@@ -76,8 +73,8 @@ function LeftContent() {
             style={{
               width: 256,
               marginTop: '10px',
-              height: 'calc(100vh - 195px)',
-              maxHeight: 'calc(100vh - 195px)',
+              height: 'calc(100vh - 155px)',
+              maxHeight: 'calc(100vh - 155px)',
               overflowY: 'auto'
             }}
             onSelect={(info) => {
@@ -102,16 +99,6 @@ function LeftContent() {
           />
         </div>
       </ConfigProvider>
-
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '10px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <UserOutlined width="24px" height="24px" />
-          {userInfo?.userName}
-        </div>
-        <div>
-          <button className={classNames('btn', 'btn-primary', 'btn-sm')}>退出登录</button>
-        </div>
-      </div>
       <div>
         <div
           className="start-new-conversation"

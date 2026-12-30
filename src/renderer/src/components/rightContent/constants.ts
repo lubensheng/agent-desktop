@@ -220,3 +220,35 @@ export const globalTokenDark: TokenType = {
   boxShadowTertiary:
     '0 1px 2px rgba(0,0,0,0.25), 0 2px 6px rgba(0,0,0,0.30)',
 };
+
+
+export const tabsLight = {
+  itemColor: '#4B5060',
+  itemHoverColor: '#1D4ED8',
+  itemActiveColor: '#2563EB',
+  itemSelectedColor: '#1D4ED8',
+  inkBarColor: '#3B82F6',
+  cardBg: '#F5F6F8',
+
+  /* 几何：间距比颜色更影响观感 */
+  horizontalItemGutter: 28,
+  horizontalItemPadding: '10px 0',
+  verticalItemPadding: '8px 16px',
+  titleFontSize: 14,
+  titleFontSizeLG: 16,
+};
+
+export const tabsDark = {
+  itemColor: 'rgba(255,255,255,0.60)',
+  itemHoverColor: 'rgba(255,255,255,0.86)',
+  itemActiveColor: '#FFFFFF',
+  itemSelectedColor: '#FFFFFF',
+  inkBarColor: '#60A5FA',
+  cardBg: 'rgba(255,255,255,0.04)',
+
+  horizontalItemGutter: 28,
+  horizontalItemPadding: '10px 0',
+  verticalItemPadding: '8px 16px',
+  titleFontSize: 14,
+  titleFontSizeLG: 16,
+};

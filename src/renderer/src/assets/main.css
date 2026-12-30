@@ -114,6 +114,8 @@ body {
     0 24px 48px -12px rgba(47, 50, 65, 0.14);
   --modal-mask: rgba(47, 50, 65, 0.45);
   --modal-close-hover: rgba(47, 50, 65, 0.06);
+
+  --border-subtle: rgba(47, 50, 65, 0.06);
 }
 
 [data-theme='dark'] {
@@ -226,6 +228,7 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --modal-mask: rgba(0, 0, 0, 0.60);
   --modal-close-hover: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.06);
 }
 
 .ant-tooltip {
@@ -243,61 +246,3 @@ body {
   box-shadow: none !important;
 }
 
-.ant-modal .ant-modal-content {
-  background: var(--modal-bg) !important;
-  border: 1px solid var(--modal-border);
-  border-radius: 12px !important;
-  box-shadow: var(--modal-shadow) !important;
-  padding: 0;                       /* 内边距交给 header/body/footer 各自处理 */
-}
-
-
-.ant-modal .ant-modal-header {
-  padding: 20px 24px 0;
-  margin-bottom: 0 !important;
-  border-bottom: none !important;
-}
-
-.ant-modal .ant-modal-title {
-  color: var(--heading-2) !important;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 24px;
-}
-
-.ant-modal .ant-modal-body {
-  padding: 12px 24px 4px;
-  color: var(--text-body) !important;
-}
-
-.ant-modal .ant-modal-footer {
-  padding: 16px 24px 20px;
-  margin-top: 0 !important;
-  border-top: none !important;
-}
-
-/* 关闭按钮 */
-.ant-modal .ant-modal-close {
-  top: 18px;
-  inset-inline-end: 18px;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  color: var(--text-muted) !important;
-  transition: background-color .15s ease, color .15s ease;
-}
-.ant-modal .ant-modal-close:hover {
-  background: var(--modal-close-hover) !important;
-  color: var(--text-body) !important;
-}
-
-/* 遮罩：暗色要加深，否则弹窗浮不起来 */
-.ant-modal-mask {
-  background: var(--modal-mask) !important;
-  backdrop-filter: blur(2px);
-}
-
-/* 圆角溢出裁剪：保证 header 的圆角跟随面板 */
-.ant-modal .ant-modal-content {
-  overflow: hidden;
-}

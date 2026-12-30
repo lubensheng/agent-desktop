@@ -4,6 +4,7 @@ import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import appIcon from '../../resources/appIcon.png?asset'
 import { readFolderContents } from './fileUtils';
 import { FileContentItem } from './fileUtils/type';
+import SkillHandle from './skillHandle';
 
 function createWindow(): void {
   // Create the browser window.
@@ -36,6 +37,7 @@ function createWindow(): void {
   mainWindow.on('ready-to-show', () => {
     mainWindow.show()
   })
+  
 
   mainWindow.webContents.setWindowOpenHandler((details) => {
     shell.openExternal(details.url)
@@ -56,6 +58,9 @@ function createWindow(): void {
       mainWindow.setTitleBarOverlay(newConfig)
     }
   })
+
+  const skillHandle = new SkillHandle(mainWindow);
+  skillHandle.batchRegisterHandler();
   ipcMain.handle('net:fetch', async (_event, url: string, opts?: RequestInit) => {
     const res = await net.fetch(url, opts)
     const text = await res.text()

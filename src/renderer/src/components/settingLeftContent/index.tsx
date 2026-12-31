@@ -11,8 +11,6 @@ interface ViewProps {
 
 function SettingLeftContent(props: ViewProps) {
   const { changeCurrentSetType, currentSetType } = props
-  console.log(changeCurrentSetType)
-  console.log(currentSetType)
   const setCurrentPageRoute = usePageRoute((s) => s.setCurrentPageRoute)
   const switchPage = () => {
     setCurrentPageRoute('conversation')

@@ -2,8 +2,8 @@
 import type { ThemeConfig } from 'antd';
 
 export const agentList = [{
-  label: 'custom-agent',
-  value: 'custom-agent'
+  label: 'data-process-agent',
+  value: 'data-process-agent'
 }]
 
 // ========== 亮色（底 #fff） ==========

@@ -2,6 +2,7 @@ import useConversation from '@renderer/store/conversation'
 import { ConversationContentType } from '@renderer/type'
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
+import { AgentType } from '../agentSelect/type'
 
 interface ViewProps {
   id: string
@@ -9,12 +10,12 @@ interface ViewProps {
   content?: string
   isLoading?: boolean
   currentId: string
+  relationContent?: string;
+  currentAgent: AgentType | null;
 }
 
 function RenderContent(props: ViewProps) {
-  const { content, type, isLoading, id, currentId } = props
-
-  // 如果说这个 type 是user 的话直接渲染就行了， 如果是 ai 则需要调用接口 sse的接口， 把与之关联的user 当content就行了
+  const { content, type, isLoading, id, currentId, relationContent, currentAgent } = props
   const [costTime, setCostTime] = useState<number>(0)
   const startRef = useRef<number>(0)
   const timerRef = useRef<number | null>(null)
@@ -22,11 +23,16 @@ function RenderContent(props: ViewProps) {
   const updateCurrentConversationContentByContentIdAndConversationId = useConversation(
     (s) => s.updateCurrentConversationContentByContentIdAndConversationId
   )
+  const preSendMsg = useRef<string>(null);
   useEffect(() => {
-    if (isLoading && type === 'assistant') {
-      handleRequest()
+    if (isLoading && type === 'assistant' && relationContent) {
+      if (preSendMsg.current === relationContent) {
+        return;
+      }
+      preSendMsg.current = relationContent;
+      handleRequest(relationContent)
     }
-  }, [isLoading, type])
+  }, [isLoading, type, relationContent])
 
   // 渲染更新
   const update = useCallback(() => {
@@ -66,9 +72,13 @@ function RenderContent(props: ViewProps) {
   }, [stopTimer])
 
   // 模拟请求
-  const handleRequest = async () => {
+  const handleRequest = async (message: string) => {
+    console.log('message: ', message);
     resetTimer()
     startTimer()
+    if (currentAgent?.agentType === 'local') {
+      window.api.localAgentSendMsg(message);
+    }
     setTimeout(() => {
       stopTimer('回答完毕了xxxx')
     }, 5000)

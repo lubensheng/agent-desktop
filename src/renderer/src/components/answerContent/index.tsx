@@ -1,15 +1,25 @@
+import { AgentType } from '../agentSelect/type';
 import RenderContent from '../renderContent'
 import styles from './index.module.less'
 import useConversation from '@renderer/store/conversation'
 
 interface ViewProps {
-  currentId?: string
+  currentId?: string;
+  currentAgent: AgentType | null;
 }
 
 function AnswerContent(props: ViewProps) {
-  const { currentId } = props
+  const { currentId, currentAgent } = props
   const allConversations = useConversation((s) => s.conversationList)
   const currentConversationList = allConversations.find((item) => item.conversationId === currentId)
+
+  const getRelateContentByRelationId = (relationId: string) => {
+    return (
+      currentConversationList?.conversationContents.find((item) => item.id === relationId)
+        ?.content || undefined
+    )
+  }
+
   return (
     <div className={styles['answer-content-container']}>
       {!currentConversationList?.conversationContents?.length ? (
@@ -31,6 +41,12 @@ function AnswerContent(props: ViewProps) {
                   type={item.type}
                   isLoading={item.isLoading}
                   currentId={currentId!}
+                  relationContent={
+                    item.type === 'assistant'
+                      ? getRelateContentByRelationId(item.relationId)
+                      : undefined
+                  }
+                  currentAgent={currentAgent}
                 />
               </div>
             </div>

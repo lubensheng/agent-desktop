@@ -12,6 +12,9 @@ const api = {
   },
   errorMsg: (title: string, message: string) => {
     return ipcRenderer.invoke('dialog:errorMsg', title, message);
+  },
+  localAgentSendMsg: (message: string) => {
+    return ipcRenderer.invoke('localAgent:sendMsg', message);
   }
 }
 

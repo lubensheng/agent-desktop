@@ -26,6 +26,8 @@ import { buildUUid } from '@renderer/utils'
 import { useEffect } from 'react'
 import { useTheme } from '@renderer/themeContext'
 import useSkillInfo from '@renderer/store/useSkillInfo'
+import AgentSelect from '../agentSelect'
+import useAgentList from '@renderer/store/useAgentList'
 const { TextArea } = Input
 
 function RightContent() {
@@ -38,6 +40,7 @@ function RightContent() {
   const skillList = useSkillInfo((s) => s.skillList)
   const currentId = useConversation((s) => s.currentId)
   const conversationList = useConversation((s) => s.conversationList)
+  const currentAgent = useAgentList(s => s.currentSelectAgent)
   useEffect(() => {
     if (!currentId) {
       form.setFieldValue('userInput', undefined)
@@ -54,6 +57,10 @@ function RightContent() {
   }
 
   const handleSend = () => {
+    if (!currentAgent) {
+      message.warning('请选择agent');
+      return
+    }
     if (getLastSendMsgStatus()) {
       return
     }
@@ -90,7 +97,7 @@ function RightContent() {
 
   return (
     <div className="right-content-container">
-      <AnswerContent currentId={currentId} />
+      <AnswerContent currentId={currentId} currentAgent={currentAgent} />
       <div
         className="init-conversation-container"
         onKeyDown={(e) => {
@@ -183,18 +190,7 @@ function RightContent() {
             </Tooltip>
           </div>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <ConfigProvider
-              theme={{
-                algorithm:
-                  theme.theme === 'dark' ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
-                token: theme.theme === 'dark' ? globalTokenDark : globalTokenLight,
-                components: {
-                  Select: theme.theme === 'dark' ? selectThemeDark : selectThemeLight
-                }
-              }}
-            >
-              <Select options={agentList} defaultValue="custom-agent" style={{ border: 'none' }} />
-            </ConfigProvider>
+            <AgentSelect />
             <div
               style={{ cursor: getLastSendMsgStatus() ? 'not-allowed' : 'pointer' }}
               onClick={handleSend}

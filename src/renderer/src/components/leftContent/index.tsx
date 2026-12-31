@@ -16,7 +16,6 @@ function LeftContent() {
   const handleAddConversation = () => {
     setCurrentConversation()
   }
-  console.log('allConversations', allConversations)
   const switchPage = () => {
     setCurrentPageRoute('setting')
   }

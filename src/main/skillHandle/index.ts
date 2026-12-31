@@ -1,11 +1,8 @@
-import { ipcMain, type BrowserWindow } from 'electron'
+import { ipcMain } from 'electron'
 import { FileContentItem } from '../fileUtils/type'
+import PublicHandleInterface from '../publicHandleInterface';
 
-class SkillHandle {
-  private currentWindow: BrowserWindow
-  public constructor(currentWindow: BrowserWindow) {
-    this.currentWindow = currentWindow
-  }
+class SkillHandle implements PublicHandleInterface {
 
   public batchRegisterHandler() {
     this.saveSkill();

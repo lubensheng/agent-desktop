@@ -116,6 +116,11 @@ body {
   --modal-close-hover: rgba(47, 50, 65, 0.06);
 
   --border-subtle: rgba(47, 50, 65, 0.06);
+
+  --selected-bg: rgba(59, 130, 246, 0.10);
+  --selected-fg: #4A6FA5;
+  --selected-bar: #3B82F6;
+  --placeholder: #A6AAB6;
 }
 
 [data-theme='dark'] {
@@ -229,6 +234,11 @@ body {
   --modal-mask: rgba(0, 0, 0, 0.60);
   --modal-close-hover: rgba(255, 255, 255, 0.08);
   --border-subtle: rgba(255, 255, 255, 0.06);
+
+  --selected-bg: rgba(59, 130, 246, 0.18);
+  --selected-fg: #FFFFFF;
+  --selected-bar: #60A5FA;
+  --placeholder: #787A84;
 }
 
 .ant-tooltip {

@@ -7,6 +7,7 @@ import NetHandle from './netHandle'
 import FileHandle from './fileHandle'
 import DialogHandle from './dialogHandle'
 import LocalAgentHandle from './localAgentHandle'
+import EventHandle from './eventHandle'
 
 function createWindow(): void {
   // Create the browser window.
@@ -65,11 +66,13 @@ function createWindow(): void {
   const fileHandle = new FileHandle()
   const dialogHandle = new DialogHandle();
   const localAgentHandle = new LocalAgentHandle();
+  const eventHandle = new EventHandle(mainWindow)
   skillHandle.batchRegisterHandler()
   netHandle.batchRegisterHandler()
   fileHandle.batchRegisterHandler()
   dialogHandle.batchRegisterHandler()
-  localAgentHandle.batchRegisterHandler();
+  localAgentHandle.batchRegisterHandler()
+  eventHandle.batchRegisterHandler()
 }
 
 // This method will be called when Electron has finished

@@ -1,11 +1,11 @@
-import { AgentType } from '../agentSelect/type';
+import { SelectAgent } from '@renderer/store/useAgentList';
 import RenderContent from '../renderContent'
 import styles from './index.module.less'
 import useConversation from '@renderer/store/conversation'
 
 interface ViewProps {
   currentId?: string;
-  currentAgent: AgentType | null;
+  currentAgent: SelectAgent | null;
 }
 
 function AnswerContent(props: ViewProps) {

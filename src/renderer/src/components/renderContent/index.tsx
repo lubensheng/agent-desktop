@@ -2,7 +2,7 @@ import useConversation from '@renderer/store/conversation'
 import { ConversationContentType } from '@renderer/type'
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
-import { AgentType } from '../agentSelect/type'
+import { SelectAgent } from '@renderer/store/useAgentList'
 
 interface ViewProps {
   id: string
@@ -11,7 +11,7 @@ interface ViewProps {
   isLoading?: boolean
   currentId: string
   relationContent?: string;
-  currentAgent: AgentType | null;
+  currentAgent: SelectAgent | null;
 }
 
 function RenderContent(props: ViewProps) {
